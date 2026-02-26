@@ -1,0 +1,112 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap");
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: "Roboto Mono", monospace;
+    background: linear-gradient(135deg, #cfd9df, #e2ebf0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+/* Контейнер */
+.task-list-container {
+    background: linear-gradient(145deg, #97c4f2, #b7d6f7);
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 420px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+.task-list-container:hover {
+    transform: scale(1.02);
+}
+/* Заголовок */
+.task-list-header {
+    padding: 15px;
+    background: white;
+    border-bottom: 1px solid gainsboro;
+}
+.task-list-title {
+    font-weight: bold;
+    color: rgb(5, 167, 164);
+    font-size: 1.6rem;
+    text-align: center;
+}
+/* Елемент списку */
+.task-list-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.4);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+}
+.task-list-item:last-child {
+    border-bottom: none;
+}
+.task-list-item:hover {
+    background: rgba(255,255,255,0.3);
+}
+/* Приховуємо стандартний checkbox */
+.task-list-item input {
+    display: none;
+}
+/* Кастомний чекбокс */
+.checkmark {
+    width: 22px;
+    height: 22px;
+    border: 2px solid rgb(9, 125, 141);
+    border-radius: 50%;
+    margin-right: 15px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+/* Анімація при наведенні */
+.task-list-item:hover .checkmark {
+    transform: scale(1.1);
+}
+/* Галочка */
+.checkmark::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 12px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) scale(0);
+    left: 6px;
+    top: 2px;
+    transition: transform 0.2s ease;
+}
+/* Активний стан */
+.task-list-item input:checked + .checkmark {
+    background: linear-gradient(135deg, #2e54dc, #097d8d);
+    border: none;
+}
+/* Поява галочки */
+.task-list-item input:checked + .checkmark::after {
+    transform: rotate(45deg) scale(1);
+}
+/* Текст */
+.text {
+    color: rgb(21, 87, 129);
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+/* Hover тексту */
+.task-list-item:hover .text {
+    font-weight: bold;
+}
+/* Виконане завдання */
+.task-list-item input:checked ~ .text {
+    text-decoration: line-through;
+    color: rgb(54, 102, 200);
+    opacity: 0.7;
+}
+
